@@ -1,0 +1,1 @@
+This is a custom footer. We could add here useful links
