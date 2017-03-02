@@ -9,7 +9,7 @@ Here we should describe:
 1.
 **Description:** Implementing "producer": We need to modify the producer to read in the status of the GPIO pins on target RPIs.
 
-**What to do:** This will involve making an efficient connection with the PIs (i.e. more efficient than an ssh connection: possibly opening a UDP port and somehow accessing the status of the pins). This will also involve modifying the Event class so that each EventPlane holds information regarding the RPI index and the status of the GPIO pins.
+**What to do:** This will involve making an efficient connection with the PIs (i.e. more efficient than an ssh connection: possibly opening a UDP port and somehow accessing the status of the pins). We can probably reuse much of the python code that is meant to be run on the target RPIs, and suitably modify or rewrite it to run within EUDAQ. This will also involve modifying the Event class so that each EventPlane holds information regarding the RPI index and the status of the GPIO pins.
 
 **Assigned to:**
 
