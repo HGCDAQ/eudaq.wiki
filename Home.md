@@ -15,7 +15,7 @@ Here we should describe:
 
 **Status:** Incomplete
 
-1.
+2.
 **Description:** Implementing "data collector": We need to modify the data collector to take as input some Event information and store it on disk in some convenient format.
 
 **What to do:** This will involve modifying the DataCollector class so that is able to parse data coming in from the RPIs, appropriately concatenate it (or do whatever is required for EUDAQ to be able to store all the RAW data in some format). With lower priority at the moment, we also need to make a decoder, to translate this raw data into, for instance, an occupancy map, and to store this data in ROOT format.
