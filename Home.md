@@ -25,7 +25,7 @@ Here we should describe:
 **Status:** Incomplete
 
 3.
-**Description:** Implementing "data spoofer": We need to be able to test our whole DAQ chain independently of the hardware. This might be invaluable for debugging later.
+**Description:** Implementing "data spoofer": We need to be able to test our whole DAQ chain without involving hardware below the RPI level. This might be invaluable for debugging later.
 
 **What to do:** This will involve either making the RPI spoof some data or the producer. The latter is easier to implement but the former will be more useful for debugging. For the moment, let's implement it at the producer level, with the RPI implementation being a lower priority.
 
