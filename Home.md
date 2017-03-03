@@ -7,9 +7,9 @@ Here we should describe:
 
 # Tasks
 1.
-**Description:** Implementing "producer": We need to modify the producer to read in the status of the GPIO pins on target RPIs.
+**Description:** Implementing "producer": We need to modify the producer to read in the status of the GPIO pins on target RPIs during the configuration step, in order to check whether testboard configuration has been successful.
 
-**What to do:** This will involve making an efficient connection with the PIs (i.e. more efficient than an ssh connection: possibly opening a UDP or TCP port and somehow accessing the status of the pins). We can probably reuse much of the python code that is meant to be run on the target RPIs, and suitably modify or rewrite it to run within EUDAQ. This will also involve modifying the Event class so that each EventPlane holds information regarding the RPI index with the status of the GPIO pins.
+**What to do:** This will involve making a connection with the RPIs -- since this is only supposed to affect the configuration step, we can get away with just an ssh connection. (Otherwise, transferring large volumes of data over ssh is not very efficient.) Then, we need to ask the Pi to execute a given configuration script. To create this script, we can probably reuse much of the python code that is meant to be run on the target RPIs, and suitably modify or rewrite it to run within the configuration step in EUDAQ. We check the status of the GPIO pins on the RPI, which tells us whether the configuration has been successful. If it has been successful, we want EUDAQ to display "Configured!". If not, we want it to retry configuration a preset number of times. If it fails, we want to display some suitable diagnostics.
 
 **Assigned to:** Tanmay
 
