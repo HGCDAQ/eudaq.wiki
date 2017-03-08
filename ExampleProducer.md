@@ -21,5 +21,7 @@ The code inside *[GetStandardSubEvent()](https://github.com/HGCDAQ/eudaq/blob/tb
 * Once the conversion is implemented, the data is readable by the *onlineMonitor*. When it is running, it shows some basic occupancy distributions in each plane and their correlations. 
   * Caveat: the data is assumed to be zero-suppressed for this monitor to be useful.
 
-## Known issues
- * 
+### Known issues and open questions
+* It looks like this producer skips first ~20 events in the beginning of the run. Not clear why.
+* In the DQM occupancy plots, the bin at 0,0 is always fills. Not clear if it's due to my fake data generator, or the histogram maker on the DQM side
+* Not clear which *frame* is used for the DQM plots  
