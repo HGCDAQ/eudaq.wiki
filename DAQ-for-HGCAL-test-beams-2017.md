@@ -1,11 +1,24 @@
 Welcome to the HGCAL DAQ wiki for 2017 Test Beams!
 
-Here we should describe:
-* Code of euDAQ
-* Code for RPI
-* [[Test page|Test-page]]
+# Introduction
 
-# Tasks
+We base our DAQ on eudaq framework, forking it from the stable **tag 1.6.0**. 
+To get started have a read at the main [README.md](https://github.com/HGCDAQ/eudaq/blob/tb2017/README.md) file.
+Then, read the manual and continue with [[ExampleProducer|ExampleProducer]].
+
+Contributing:
+* Checkout **tb2017** branch
+* Create your own branch from it (e.g. `git branch dev-username`), develop in that branch
+* Commit/push all the changes into your branch
+* Make pull request to *HGCDAQ/tb2017* from your development branch
+
+# Work plan
+
+* Set up test workflow using RPIs for sending fake data.
+* Decide on the data-format (mainly header info) of the data.
+* Use ORM test boards for realistic dataflow (need IPBus working on that thing).
+
+# Current tasks 
 1.
 **Description:** Implementing "producer": We need to modify the producer to read in the status of the GPIO pins on target RPIs during the configuration step, in order to check whether testboard configuration has been successful.
 
