@@ -1,1 +1,1 @@
-[Eudaq user manual](http://andrey.web.cern.ch/andrey/EUDAQUserManual_v160.pdf)
+[Eudaq user manual](http://andrey.web.cern.ch/andrey/EUDAQUserManual_v160.pdf) (PDF)
