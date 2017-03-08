@@ -1,11 +1,12 @@
+# What is this
 
-How ro compile, start tcp server and start run
+The idea is to generate fake data on RPI modules, send it over the switch and receive by our DAQ.
 
-1 TCPservet and client in scripts directory. Start and Stop run
+# Test TCP server scripts
 
-2. Rpi producer 
+# Rpi producer 
 
-To do list: 
+# To do list: 
 a) Instead of low level sockets one should be able to use TCPClient object (class in eudaq), which may simplify things.
  b) Need to switch to UDP instead of TCP (since IPBus we plun to use is UDP). This should be straightforward in the low-level implementation, but not clear about high level (there is no UDPClients in eudaq)
 c) Make the format of the fake data more realistic. 
