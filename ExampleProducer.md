@@ -22,6 +22,8 @@ The code inside *[GetStandardSubEvent()](https://github.com/HGCDAQ/eudaq/blob/tb
   * Caveat: the data is assumed to be zero-suppressed for this monitor to be useful.
 
 ### Known issues and open questions
-* It looks like this producer skips first ~20 events in the beginning of the run. Not clear why.
-* In the DQM occupancy plots, the bin at 0,0 is always fills. Not clear if it's due to my fake data generator, or the histogram maker on the DQM side
-* Not clear which *frame* is used for the DQM plots  
+- [ ] It looks like this producer skips first ~20 events in the beginning of the run. Not clear why.
+- [x] In the DQM occupancy plots, the bin at 0,0 is always fills. Not clear if it's due to my fake data generator, or the histogram maker on the DQM side
+   * Fixed in latest commit. It was due to wrong counting of number of hits.
+- [x] Not clear which *frame* is used for the DQM plots.
+   * In occupancy plots there is a loop over all frames. If a hit in any frame is present, it's counted.
