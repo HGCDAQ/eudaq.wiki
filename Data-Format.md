@@ -10,7 +10,7 @@ Below is a proposed version of such format.
 | :---   | :---: | ---: | :--- |   
 | Version | unsigned char | 1    | A small number to indicate the version of the dataformat being used. <br/> This is to account for the possible change between different beam tests. | 
 | Char (=0) | unsigned char | 1    | Just another char reserved for some other ID (just so have total number of bytes dividable by 4) | 
-| Board ID | unsigned short | 2 | HexaBoard ID |
+| Board ID | unsigned short | 2 | ReadOut board ID or ORM ID or HexaBoard ID (depending on how data packets are split) |
 | Event number | unsigned int | 4 | Event number since the begin of RUN |
 | Trigger ID | unsigned int | 4 | Triggers since the begin of RUN. <br/> Not clear if that would be possible. However it would be nice if ORM could count all incoming triggers and for each event tell the ID. This would help to synchronize the data |
 | Timestamp | unsigned long long | 8 | If possible we would like to have a timestamp with **nanosecond** precision (maybe even picoseconds?). This could be an absolute value or the time since the begin of RUN. |
