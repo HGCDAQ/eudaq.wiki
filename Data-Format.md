@@ -1,5 +1,6 @@
 Here we should document the dataformat of ORM/SkiRocs data.  
-The format of the 4 SkiRoc data would probably be fixed to the one given by Alessandro, so we should only worry about the header added at the ORM level. At the moment we don't have that, but we can define one by ourselves (to be used in fake data generation)
+The format of the 4 SkiRoc data would probably be fixed to the one given by Alessandro, so we should only worry about the header added at the ORM level. At the moment we don't have that, but we can define one by ourselves (to be used in fake data generation).  
+Below is a proposed version of such format.
 
 
 ## Version 1
