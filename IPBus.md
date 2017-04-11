@@ -3,5 +3,5 @@
 That was easy
 
 ## Testing
-Use [Arnaud's code](https://github.com/HGCDAQ/ipbus-test)
+Use [Arnaud's code](https://github.com/asteencern/ipbus-test)
 
