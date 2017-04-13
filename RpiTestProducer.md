@@ -17,10 +17,16 @@ It implements lo-level socket connections to the TCP server, sends start/stop co
  * Now, you can `Start` and `Stop` runs. Observe the messages in LogCollector and other windows.
 
 ## To do list: 
-- Instead of low level sockets one should be able to use *TCPClient* object (class in eudaq), which may simplify things.
-- Need to switch to UDP instead of TCP (since IPBus we plan to use is based on UDP). This should be straightforward in the low-level implementation, but not clear about high level (there is no *UDPClient* in eudaq)
-- Make the format of the fake data more realistic. 
-- Write the raw data to a file
-- Test with realistic dataflow rate
-- Think of how to combine data from multiple sources.
-- Start remote TCP server on configure (Tanmay has done similar thing in his codes, just need to propagate here.)
+- [x] Write raw data to a file.
+- [x] Test with realistic dataflow rate.
+- [ ] Make the format of the fake data more realistic. Use 32 bit words as going to come via IPbus.
+
+### Old plans: 
+- ~~Instead of low level sockets one should be able to use *TCPClient* object (class in eudaq), which may simplify things.~~
+  * This is no longer the plan. We are going to use IPbus in the real data-taking.
+- ~~Need to switch to UDP instead of TCP (since IPBus we plan to use is based on UDP). This should be straightforward in the low-level implementation, but not clear about high level (there is no *UDPClient* in eudaq).~~
+  * This is no longer the plan. We are going to use IPbus in the real data-taking.
+- ~~Start remote TCP server on configure (Tanmay has done similar thing in his codes, just need to propagate here.)~~
+  * This is no longer the plan. We are going to use IPbus in the real data-taking.
+- ~~Think of how to combine data from multiple sources.~~
+  * This is being done by Arnaud in IPBusTest producer (using boost threads)
