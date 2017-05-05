@@ -19,7 +19,11 @@ It implements lo-level socket connections to the TCP server, sends start/stop co
 ## To do list: 
 - [x] Write raw data to a file.
 - [x] Test with realistic dataflow rate.
-- [ ] Make the format of the fake data more realistic. Use 32 bit words as going to come via IPbus.
+- [x] Make the format of the fake data more realistic. Use 32 bit words as going to come via IPbus.
+
+## Useful commands
+* Check if a port is open on remote host: `nc -w $TIMEOUT_SECONDS -v $HOST $PORT </dev/null; echo $?`  
+For example: `nc -w 2 -v pcncu21.cern.ch 80 </dev/null; echo $?` 
 
 ### Old plans: 
 - ~~Instead of low level sockets one should be able to use *TCPClient* object (class in eudaq), which may simplify things.~~
