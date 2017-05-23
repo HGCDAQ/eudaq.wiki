@@ -17,7 +17,7 @@ It implements low-level socket connections to the TCP server, sends start/stop c
  * Load config file from *sandbox/conf/RpiTestConfig.conf*
  * Now, you can `Start` and `Stop` runs. Observe the messages in LogCollector and other windows.
  * *fakeDataGeneratorNew* picks up a file from local directory and submits it over to euDAQ. The files for this test could be found on **svhgcal01** computer at */disk2_2TB/data/*
- * Online Monitor is useless for this particular test. See (RpiProducer wiki page) for a more useful test.
+ * Online Monitor is useless for this particular test. See [[RpiProducer wiki page|RpiProducer]] for a more useful test.
 
 ## Useful commands
 * Check if a port is open on remote host: `nc -w $TIMEOUT_SECONDS -v $HOST $PORT </dev/null; echo $?`  
@@ -31,10 +31,10 @@ For example: `nc -w 2 -v pcncu21.cern.ch 80 </dev/null; echo $?`
 ### Other plans (outdated): 
 - ~~Need to switch to UDP instead of TCP (since IPBus we plan to use is based on UDP). This should be straightforward in the low-level implementation, but not clear about high level (there is no *UDPClient* in eudaq).~~
   * This is no longer the plan. We are going to use IPbus in the real data-taking.
-    * UPD: since the IPbus was not ready for the first test beam, the *RpiProducer* was in fact used for data-taking. The mentioned UDP was implemented for data transferring. See (RpiProducer wiki page) for more details.
+    * UPD: since the IPbus was not ready for the first test beam, the *RpiProducer* was in fact used for data-taking. The mentioned UDP was implemented for data transferring. See [[RpiProducer wiki page|RpiProducer]] for more details.
 - ~~Instead of low level sockets one should be able to use *TCPClient* object (class in eudaq), which may simplify things.~~
   * This is no longer the plan. We are going to use IPbus in the real data-taking.
-    * UPD: we used the RpiProducer, but without the socket implementetion of eudaq. Low-level sockets were used, see (RpiProducer wiki page) for more details.
+    * UPD: we used the [[RpiProducer|RpiProducer]], but without the socket implementation of eudaq. Low-level sockets were used, see [[RpiProducer wiki page|RpiProducer]] for more details.
 - ~~Start remote TCP server on configure (Tanmay has done similar thing in his codes, just need to propagate here.)~~
   * This is no longer the plan. We are going to use IPbus in the real data-taking.
 - ~~Think of how to combine data from multiple sources.~~
