@@ -16,7 +16,7 @@ It implements low-level socket connections to the TCP server, sends start/stop c
  * From another terminal, go to the root of eudaq and execute: `./STARTRUN testrpi`. This will start the producer.
  * Load config file from *sandbox/conf/RpiTestConfig.conf*
  * Now, you can `Start` and `Stop` runs. Observe the messages in LogCollector and other windows.
- * *fakeDataGeneratorNew* picks up a file from local directory and submits it over to euDAQ. The files for this test could be found at **svhgcal01** computer at */disk2_2TB/data/*
+ * *fakeDataGeneratorNew* picks up a file from local directory and submits it over to euDAQ. The files for this test could be found on **svhgcal01** computer at */disk2_2TB/data/*
  * Online Monitor is useless for this particular test. See (RpiProducer wiki page) for a more useful test.
 
 ## Useful commands
