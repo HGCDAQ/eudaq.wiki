@@ -1,6 +1,16 @@
-Here we should document the dataformat of ORM/SkiRocs data.  
-The format of the 4 SkiRoc data would probably be fixed to the one given by Alessandro, so we should only worry about the header added at the ORM level. At the moment we don't have that, but we can define one by ourselves (to be used in fake data generation).  
-Below is a proposed version of such format.
+# RPI format (8 bit)
+For the beam test on 8-15 May 2017, we used RPI based DAQ, hence the data was in the format of 8-bit packing used by Tomasso/Sandro. 
+ * First byte of the data is always FF (all ones)
+ * For the rest of the data, first 4 bits are 1000, and the last for encode the data of four SkiRoc chips.
+ * The size of one event is 30787 bytes.
+ * There was no header
+
+Within euDAQ the data is converted to 32-bit packing in order to have the same format as in *anticipated* IPbus read-out. (This means just adding 24 zeros to every byte). A script to do this conversion can be found at *producers/cmshgcal/scripts/Convert8bitTo32bit.py*
+
+# IPbus format (32 bit)
+
+The data format from ORM/SkiRocs is more or less understood: it's going to be 32 bit words. Each bit is encoding one SkiRoc. The length of the array is 1924*16 (skiroc data) + 1 (or 2, for mask or something else).
+Then we have to include somehow a header. Below is a proposed version of the format for such a header.
 
 
 ## Version 1
@@ -20,11 +30,10 @@ Below is a proposed version of such format.
 
 | Var    | type  | bytes  | Description | 
 | :---   | :---: | ---: | :--- |   
-| data[]| array of unsigned chars |  30787  | Raw data from 4 skiroc chips|   
-| 0xFF | one byte |  1  | Let's add 1 byte at the end to make the total be even|
-| Total | |  30788 | This is **7697** words of 32-bits |   
+| SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
+| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| Closing | uint32 | 4 | The last byte which may or may not be added to the data. |
 
-Total of 32-bit words: 7697 + 5 = 7702 
 
 
 
