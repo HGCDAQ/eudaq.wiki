@@ -39,3 +39,7 @@ For example: `nc -w 2 -v pcncu21.cern.ch 80 </dev/null; echo $?`
   * This is no longer the plan. We are going to use IPbus in the real data-taking.
 - ~~Think of how to combine data from multiple sources.~~
   * This is being done by Arnaud in IPBusTest producer (using boost threads)
+
+
+## Useful material on this topic:
+* [TCP/UDP sockets tutorial](http://www.linuxhowtos.org/C_C++/socket.htm), and [another one](http://beej.us/guide/bgnet/output/html/singlepage/bgnet.html)
