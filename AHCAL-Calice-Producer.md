@@ -22,7 +22,9 @@ Use `-D BUILD_ahcal=ON` option during `cmake`
 ```
 The difference is that in the later case the onlinemonor used from `producers/cmshgcal/onlimenmon`
 
-### What is does?
+### What it does?
+
+Describe what kind of data is generaetd
 
 Sample data of various sizes are being uploaded here: https://cernbox.cern.ch/index.php/s/itkM8CphNXtueif
 One needs to put them into `data/ahcal` subfolder. Number of triggers in the data sets:
@@ -34,6 +36,7 @@ One needs to put them into `data/ahcal` subfolder. Number of triggers in the dat
 
 # Running for real data taking
 ?
+what's the difference with respect the emulation
 
 # More material
 * [AHCAL codes for EUDAQ2](https://github.com/eudaq/eudaq/tree/master/user/calice)
