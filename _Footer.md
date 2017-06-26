@@ -1,1 +1,2 @@
-Useful material:
+This is a footer.
+We can put something useful here. What would that be...
