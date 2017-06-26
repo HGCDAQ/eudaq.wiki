@@ -36,6 +36,6 @@ One needs to put them into `data/ahcal` subfolder. Number of triggers in the dat
 ?
 
 # More material
-* [AHCAL codes for EUDAQ2](https://github.com/eudaq/eudaq/)
+* [AHCAL codes for EUDAQ2](https://github.com/eudaq/eudaq/tree/master/user/calice)
 
 
