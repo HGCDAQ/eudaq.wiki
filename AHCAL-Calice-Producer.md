@@ -32,6 +32,9 @@ One needs to put them into `data/ahcal` subfolder. Number of triggers in the dat
 * Run 45564: 601979 triggers
 
 
+# Running for real data taking
+?
+
 # More material
 * [AHCAL codes for EUDAQ2](https://github.com/jkvas/eudaq/tree/testbeam2017Feb)
 
