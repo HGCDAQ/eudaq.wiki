@@ -23,3 +23,16 @@ Use `-D BUILD_ahcal=ON` option during `cmake`
 The difference is that in the later case the onlinemonor used from `producers/cmshgcal/onlimenmon`
 
 ### What is does?
+
+Sample data of various sizes are being uploaded here: https://cernbox.cern.ch/index.php/s/itkM8CphNXtueif
+One needs to put them into `data/ahcal` subfolder. Number of triggers in the data sets:
+* Run 45129: 1197 triggers
+* Run 45131: 4953 triggers
+* Run 45138: 69313 triggers
+* Run 45564: 601979 triggers
+
+
+# More material
+* [AHCAL codes for EUDAQ2](https://github.com/jkvas/eudaq/tree/testbeam2017Feb)
+
+
