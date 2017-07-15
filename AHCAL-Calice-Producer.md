@@ -1,4 +1,6 @@
 # Introduction
+Wiki page for July test beam operation:
+(http://flcwiki.desy.de/AHCALandHGCALTestBeamCERN2017)
 
 Describe beam test setup of AHCAL:
  * 6 modules with 13x13 channels
