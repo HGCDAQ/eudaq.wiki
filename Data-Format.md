@@ -9,11 +9,59 @@ Within euDAQ the data is converted to 32-bit packing in order to have the same f
 
 # IPbus format (32 bit)
 
-The data format from ORM/SkiRocs is more or less understood: it's going to be 32 bit words. Each bit is encoding one SkiRoc. The length of the array is 1924*16 (skiroc data) + 1 (or 2, for mask or something else).
-Then we have to include somehow a header. Below is a proposed version of the format for such a header.
+The data format from ORM/SkiRocs during July test beam was based on RPI format of 32 bit words. Each bit is encoding one SkiRoc. The length of the array is 1924*16 (skiroc data) + 1 (or 2, for mask or something else).
+Below are various versions of this format used during data-taking
+
+## Version 1.0 (IPbus)
+This is 32 bit format that was used during July test beam when the data was taken via RPIs (**runs 1241-EOF**).
+
+* Global Header (changed with respect Version 0.2). It contains 3 (three) 32 bits words:
+   1. Date of StartRun, 
+   1. Number of readout boards (8 bits) and the run number (24 bits)
+   1. Format Version (1)
+
+ * Event data (changed with respect Version 1):
+
+| Var    | type  | bytes  | Description | 
+| :---   | :---: | ---: | :--- |   
+| SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
+| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| Trailer | uint32 | 4 |First 8 bits: ORM ID number; last 24 bits: trigger (event) number |
+| Trailer | uint32 | 4 | Trigger timestamp part 1 |
+| Trailer | uint32 | 4 | Trigger timestamp part 2 |
+
+ * Global trailer (added to the end of the output file): contains the date of the StopRun command.
 
 
-## Version 1
+## Version 0.2 (IPbus)
+This is 32 bit format that was used during July test beam when the data was taken via RPIs (**runs 1100-1237**).
+
+* Global Header (added in the beginning of the raw output file). It contains 2 (two) 32 bits words:
+   1. Date of StartRun, 
+   1. Number of readout boards (8 bits) and the run number (24 bits)
+
+ * Event data (same as in Version 0.1):
+
+| Var    | type  | bytes  | Description | 
+| :---   | :---: | ---: | :--- |   
+| SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
+| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| Trailer | uint32 | 4 | First 8 bits: ORM ID number; last 24 bits: trigger (event) number |
+
+ * Global trailer (added to the end of the output file): contains the date of the StopRun command.
+
+## Version 0.1 (RPI)
+This is 32 bit format that was used during July test beam when the data was taken via RPIs (**runs 900-1099**).
+
+| Var    | type  | bytes  | Description | 
+| :---   | :---: | ---: | :--- |   
+| SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
+| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| Trailer | uint32 | 4 | The last word added to check endiennes: 0x0a0b0c0d |
+
+
+
+# Proposed format (never used)
  * Header
 
 | Var    | type  | bytes  | Description | 
@@ -33,7 +81,4 @@ Then we have to include somehow a header. Below is a proposed version of the for
 | SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
 | data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
 | Closing | uint32 | 4 | The last byte which may or may not be added to the data. |
-
-
-
 
