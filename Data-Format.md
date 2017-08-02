@@ -46,7 +46,8 @@ This is 32 bit format that was used during July test beam when the data was take
 | Var    | type  | bytes  | Description | 
 | :---   | :---: | ---: | :--- |   
 | SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
-| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |  
+| Trailer | array of uint32 | 8 | Trailer added by the firmware: 2*32 bit words equal to 0xaaaaaaaa |  
 | Trailer | uint32 | 4 | First 8 bits: ORM ID number; last 24 bits: trigger (event) number |
 
  * Global trailer (added to the end of the output file): contains the date of the StopRun command.
@@ -58,6 +59,7 @@ This is 32 bit format that was used during July test beam when the data was take
 | :---   | :---: | ---: | :--- |   
 | SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
 | data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| Trailer | array of uint32 | 8 | 2*32 bit words with same information as in the SkiMask | 
 | Trailer | uint32 | 4 | The last word added to check endiennes: 0x0a0b0c0d |
 
 
