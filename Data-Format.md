@@ -18,9 +18,9 @@ This is 32 bit format that was used during July test beam when the data was take
 * Global Header (changed with respect Version 0.2). It contains 3 (three) 32 bits words:
    1. Date of StartRun, 
    1. Number of readout boards (8 bits) and the run number (24 bits)
-   1. Format Version (1)
+   1. Format Version: 1
 
- * Event data (changed with respect Version 1):
+ * Event data (changed with respect Version 0.2):
 
 | Var    | type  | bytes  | Description | 
 | :---   | :---: | ---: | :--- |   
