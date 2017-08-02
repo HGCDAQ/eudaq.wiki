@@ -25,7 +25,8 @@ This is 32 bit format that was used during July test beam when the data was take
 | Var    | type  | bytes  | Description | 
 | :---   | :---: | ---: | :--- |   
 | SkiMask | uint32  | 4 | Bits with data should be set to 1, no data = 0. | 
-| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |   
+| data[]| array of uint32 |  123136  | Raw data from 4 skiroc chips, 1924*16 of 32bit words |
+| Trailer | array of uint32 | 8 | Trailer added by the firmware of 2 32 bits words equal to 0xaaaaaaaa | 
 | Trailer | uint32 | 4 |First 8 bits: ORM ID number; last 24 bits: trigger (event) number |
 | Trailer | uint32 | 4 | Trigger timestamp part 1 |
 | Trailer | uint32 | 4 | Trigger timestamp part 2 |
