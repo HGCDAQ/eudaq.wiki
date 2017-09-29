@@ -5,7 +5,7 @@ We can put something useful here. What would that be...
 
 [HexaBoard codes](https://cms-docdb.cern.ch/cgi-bin/DocDB/ShowDocument?docid=13285) (cms-docdb)
 
-[AHCAL codes for EUDAQ2](https://github.com/eudaq/eudaq/tree/master/user/calice)
+[AHCAL wiki page](http://flcwiki.desy.de/AHCALandHGCALTestBeamCERN2017)
 
 
 
